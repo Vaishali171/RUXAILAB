@@ -59,6 +59,7 @@
 <script setup>
 import { computed } from 'vue'
 import DateChart from '@/ux/UserTest/components/answers/DateChart.vue'
+import { parseDateInput } from '@/shared/utils/dateUtils'
 
 const props = defineProps({
   taskAnswers: { type: Array, default: () => [] },
@@ -73,8 +74,8 @@ const rows = computed(() => {
   for (const answer of props.taskAnswers) {
     const timestamp = answer?.lastUpdate
     if (!timestamp) continue
-    const date = new Date(timestamp)
-    if (Number.isNaN(date.getTime())) continue
+    const date = parseDateInput(timestamp)
+    if (!date) continue
 
     const day = date.toISOString().split('T')[0]
     counts.set(day, (counts.get(day) ?? 0) + 1)

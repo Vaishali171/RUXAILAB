@@ -63,6 +63,21 @@ function readBlob(blob) {
 }
 
 describe('AnswersTimeline', () => {
+  it('plots Firestore timestamp-like values using the same UTC day grouping', () => {
+    const wrapper = mountTimeline([
+      {
+        lastUpdate: {
+          toDate: () => new Date('2026-06-18T23:30:00Z'),
+        },
+      },
+    ])
+    const line = wrapper.findComponent({ name: 'Line' })
+
+    expect(line.props('data').labels).toEqual(['06/18/2026'])
+    expect(line.props('data').datasets[0].data).toEqual([1])
+    wrapper.unmount()
+  })
+
   it('downloads the same UTC dates and counts as the chart, including older results', async () => {
     const wrapper = mountTimeline([
       { lastUpdate: '2026-06-18T00:10:00+05:30' },
